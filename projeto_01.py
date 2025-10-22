@@ -5,17 +5,17 @@ import time
 
 app = Flask(__name__)
 
-# -------------------------
+###################
 # "Banco de dados" em memória
-# -------------------------
+###################
 alunos = [
     {"id": 1, "nome": "KAKA", "idade": 26},
     {"id": 2, "nome": "CACA", "idade": 44}
 ]
 
-# -------------------------
+###################
 # ROTAS DA API
-# -------------------------
+###################
 
 @app.route("/")
 def home():
@@ -52,9 +52,9 @@ def deletar_aluno(id):
             return jsonify({"mensagem": "Aluno removido com sucesso!"})
     return jsonify({"erro": "Aluno não encontrado!"}), 404
 
-# -------------------------
+###################
 # MENU DE TERMINAL
-# -------------------------
+###################
 
 API_URL = "http://127.0.0.1:5000/alunos&quot;"
 
@@ -102,9 +102,9 @@ def menu():
         else:
             print("⚠️ Opção inválida! Tente novamente.")
 
-# -------------------------
+###################
 # EXECUÇÃO
-# -------------------------
+###################
 
 if __name__ == "__main__":
     # Inicia a API em thread separada
@@ -113,4 +113,5 @@ if __name__ == "__main__":
     t.start()
 
     # Executa o menu no terminal
+
     menu()
